@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>DOM</title>
+  </head>
+  <body>
+    <p>AMAZON SHIPPING CALCULATOR</p>
+    <p>If order is Above $40 No extra cost</p>
+    <p>If order is Bellow $40 extra cost $10</p>
+
+    Enter Cost of Product : <input class="js-cost-input" placeholder="eg. 30">
+
+    <button class="total-button" 
+    onclick="
+    calcTotal() ;
+    ">
+      Calculate
+    </button>
+
+    <p class="js-cost"></p>
+
+  </body>
+  <script>
+     function calcTotal(){
+      const inputElement = document.querySelector('.js-cost-input') ;
+      let cost = Number(inputElement.value) ;
+
+      if(cost < 40) {
+        cost = cost + 10 ;
+      }
+
+      console.log(cost) ;
+
+      document.querySelector('.js-cost').innerHTML = `Cost is : ${cost} .`
+     }
+  </script>
+</html>
